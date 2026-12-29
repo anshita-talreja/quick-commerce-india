@@ -1072,7 +1072,7 @@ lines($('c-canvas'),CF,CS,{f:v=>String(Math.round(v)),r:44,L:44,W:820,H:300,min:
 table($('t-canvas'),['Factor',...CS.map(x=>x.n)],CF.map((l,i)=>[l,...CS.map(x=>x.v[i])]));
 /* company logos: shows logos/<name>.png when that file has been added to this page, otherwise the initial badge stays */
 const LOGO={B:'blinkit',Z:'zepto',I:'instamart',FM:'flipkart-minutes',AN:'amazon-now',BB:'bigbasket',JM:'jiomart',DM:'dmart'};
-document.querySelectorAll('.mono').forEach(m=>{const co=LOGO[m.textContent.trim()];if(!co)return;const im=new Image();im.alt=co.replace('-',' ')+' logo';im.onload=()=>{m.textContent='';m.removeAttribute('style');m.classList.add('logo');m.appendChild(im)};im.src='logos/'+co+'.png'});
+document.querySelectorAll('.mono').forEach(m=>{const co=LOGO[m.textContent.trim()];if(!co)return;const im=new Image();im.alt=co.replace('-',' ')+' logo';im.onload=()=>{m.textContent='';m.removeAttribute('style');m.classList.add('logo');m.appendChild(im)};im.src=co+'.png'});
 document.querySelectorAll('.tags span').forEach(t=>{const x=t.textContent.toLowerCase();t.dataset.t=x==='india'?'india':x==='global'?'global':/regulation|fdi|tax|labour|ownership/.test(x)?'rule':''});
 /* timeline filter and order */
 const tl=$('tl'),evs=[...tl.children];
